@@ -81,6 +81,12 @@
         enable = true;
         enableCfSSL = true;
       };
+
+      # The tunnel stays a way in when a home machine's public address is banned.
+      fail2ban = {
+        enable = true;
+        ignoreIP = [ config.nixlab.networking.wireguard.subnet ];
+      };
     };
 
     # The hub's WireGuard private key, kept with sops in secrets/secret.yaml
